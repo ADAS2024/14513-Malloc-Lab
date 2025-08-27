@@ -128,10 +128,18 @@ typedef struct block {
    */
 } block_t;
 
+typedef struct free_blk {
+  size_t block_size;
+  size_t bin_size;
+  free_blk *prev;
+  free_blk *next;
+} free_block_t;
+
 /* Global variables */
 
 // Pointer to first block
 static block_t *heap_start = NULL;
+void *seg_free_list[10];	// TODO: implement segregated free list in heap checker, malloc, and free
 
 /* Function prototypes for internal helper routines */
 
